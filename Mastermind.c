@@ -27,9 +27,9 @@ void compute_result(char* solution, char* proposition, char* result) {
         }
     }
     for (int i=0; i<PIN; i++) {
-        if (ignore[i] != 0) {
+        if (ignore[i] == 0) {
             for (int j=0; j<PIN; j++) {
-                if (solution[i] == proposition[j]) {
+                if (solution[j] == proposition[i]) {
                     O_amount += 1;
                 }
             }
