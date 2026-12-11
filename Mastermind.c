@@ -92,7 +92,7 @@ int main(int argc, char* argv[]) {
             }
             printf("Proposition : %s\n", proposition);
             for (int j = 0; j < PIN; j++) {
-                if (proposition[j] < 48 || proposition[j] > 53) {
+                if (proposition[j] < 48 || proposition[j] > VALUE + 48) {
                     printf("Proposition invalide, veuillez entrer une nouvelle proposition : ");
                     proposition_invalide = 1;
                     break;
@@ -108,11 +108,19 @@ int main(int argc, char* argv[]) {
             }
             printf("Result (file) : %s\n", result);
         }
+        else {
+            char* result;
+        }
         // TODO 2.4: compute the result yourself and display it
         //           compute_result(solution, proposition, result);
         //           Compare it to the result in the file.
+        compute_result(solution, proposition, result);
 
         // TODO 2.2: if the result is "XXXX", the game is won
+        if (result == 'XXXX') {
+            printf("You Won !");
+            break;
+        }
         printf("%s\n", result);
     }
 
