@@ -15,6 +15,27 @@
 #define PIN      4     
 #define CHANCES  12    
 
+char* compute_result(char* solution, char* proposition, char* result) {
+    int X_amount = 0;
+    int ignore[PIN] = {};
+    int O_amount = 0;
+    for (int i=0; i<PIN; i++) {
+        if (solution[i] == proposition[i]) {
+            X_amount += 1;
+            ignore[i] == 1;
+        }
+    }
+    for (int i=0; i<PIN; i++) {
+        if (ignore[i] != 0) {
+            for (int j=0; j<PIN; j++) {
+                if (solution[j] == proposition[i]) {
+                    O_amount += 1;
+                }
+            }
+        }
+    }
+}
+
 
 int main(int argc, char* argv[]) {
 
