@@ -28,10 +28,20 @@ char* compute_result(char* solution, char* proposition, char* result) {
     for (int i=0; i<PIN; i++) {
         if (ignore[i] != 0) {
             for (int j=0; j<PIN; j++) {
-                if (solution[j] == proposition[i]) {
+                if (solution[i] == proposition[j]) {
                     O_amount += 1;
                 }
             }
+        }
+    }
+    for (int i=0; i<PIN; i++) {
+        if (X_amount != 0) {
+            result[i] = 'X';
+            X_amount -= 1;
+        }
+        else if (O_amount != 0) {
+            result[i] = 'Y';
+            O_amount -= 1;
         }
     }
 }
