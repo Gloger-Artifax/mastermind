@@ -9,6 +9,7 @@
  
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 //Can be modified
 #define VALUE    6    
@@ -117,7 +118,7 @@ int main(int argc, char* argv[]) {
         compute_result(solution, proposition, result);
 
         // TODO 2.2: if the result is "XXXX", the game is won
-        if (result == 'XXXX') {
+        if (strcmp(result, "XXXX") == 0){
             printf("You Won !");
             break;
         }
