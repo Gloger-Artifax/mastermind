@@ -43,6 +43,9 @@ char* compute_result(char* solution, char* proposition, char* result) {
             result[i] = 'Y';
             O_amount -= 1;
         }
+        else {
+            result[i] = '_';
+        }
     }
 }
 
