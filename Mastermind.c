@@ -50,18 +50,18 @@ int main(int argc, char* argv[]) {
             if (fscanf(input, "%s", proposition) != 1) {
                 break;
             }
+            proposition_invalide = 0;
+            if (proposition[PIN] != '\0') {
+                    printf("Proposition invalide, veuillez entrer une nouvelle proposition :");
+                    proposition_invalide = 1;
+                    break;
+            }
             printf("Proposition : %s\n", proposition);
             for (int j = 0; j < PIN; j++) {
                 if (proposition[j] < 48 || proposition[j] > 53) {
-                    printf("Proposition invalide, veuillez entrer une nouvelle proposition1 : %d\n", proposition[j]);
+                    printf("Proposition invalide, veuillez entrer une nouvelle proposition : ");
+                    proposition_invalide = 1;
                     break;
-                }
-                if (j == 3 && proposition[j] != '\0') {
-                    printf("Proposition invalide, veuillez entrer une nouvelle proposition2 :");
-                    break;
-                }
-                else {
-                    proposition_invalide = 0;
                 }
             }
         }
